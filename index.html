@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Permission Request Demo</title>
+</head>
+<body>
+  <h2>🔐 Permission Request Page</h2>
+
+  <button onclick="requestLocation()">📍 Request Location</button>
+  <button onclick="requestMedia()">🎥 Request Camera & Microphone</button>
+  <br><br>
+
+  <label>🖼️ Upload a File (Gallery):</label><br>
+  <input type="file" accept="image/*,video/*" multiple><br><br>
+
+  <video id="video" width="320" height="240" autoplay muted></video>
+
+  <script>
+    function requestLocation() {
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          (position) => {
+            alert("Location:\nLatitude: " + position.coords.latitude + "\nLongitude: " + position.coords.longitude);
+          },
+          (error) => {
+            alert("Location error: " + error.message);
+          }
+        );
+      } else {
+        alert("Geolocation not supported.");
+      }
+    }
+
+    function requestMedia() {
+      navigator.mediaDevices.getUserMedia({ video: true, audio: true })
+        .then((stream) => {
+          const video = document.getElementById('video');
+          video.srcObject = stream;
+          alert("Camera & Microphone access granted.");
+        })
+        .catch((error) => {
+          alert("Media access error: " + error.message);
+        });
+    }
+  </script>
+</body>
+</html>
